@@ -20,8 +20,12 @@ const maintenanceRoutes = require('./routes/maintenanceRoutes');
 const serviceAreaRoutes = require('./routes/serviceAreaRoutes');
 
 
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+  origin: [
+    'http://localhost:5173',
+    'https://rent-ease-liart-seven.vercel.app'
+  ]
 }));
 
 app.use(express.json({ limit: '10kb' }));
