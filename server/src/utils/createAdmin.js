@@ -21,11 +21,7 @@ const createAdmin = async () => {
 
     await mongoose.connect(MONGODB_URI);
 
-    const existingAdmin = await User.findOne({ role: 'admin' });
-
-    if (existingAdmin) {
-      throw new Error('An Admin account already exists. Creation stopped.');
-    }
+  
 
     const existingUser = await User.findOne({
       email: ADMIN_EMAIL.toLowerCase()
